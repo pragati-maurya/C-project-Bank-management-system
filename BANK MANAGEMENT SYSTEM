@@ -1,0 +1,50 @@
+#include <stdio.h>
+
+int main() {
+    float balance = 0, amount;
+    int choice;
+
+    printf("--- BANK MANAGEMENT SYSTEM ---\n");
+
+    do {
+        printf("\n1.Deposit\n2.Withdraw\n3.Check Balance\n4.Exit\nEnter choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1) {
+            printf("Enter amount: ");
+            scanf("%f", &amount);
+            balance += amount;
+            printf("Deposited successfully!\n");
+        }
+        else if (choice == 2) {
+            printf("Enter amount: ");
+            scanf("%f", &amount);
+            if (amount > balance)
+                printf("Insufficient balance!\n");
+            else {
+                balance -= amount;
+                printf("Withdrawn successfully!\n");
+            }
+        }
+        else if (choice == 3)
+            printf("Current Balance: ₹%.2f\n", balance);
+        else if (choice != 4)
+            printf("Invalid choice!\n");
+
+    } while (choice != 4);
+
+    printf("Thank you for banking with us!\n");
+    return 0;
+}
+
+OUTPUT:-
+
+--- BANK MANAGEMENT SYSTEM ---
+
+1.Deposit
+2.Withdraw
+3.Check Balance
+4.Exit
+Enter choice: 1
+Enter amount: 5000
+Deposited successfully!
